@@ -80,6 +80,8 @@ classdef joyPlot < handle
             obj.Data = varargin{1};
             varargin(1) = [];
             obj.ridgeNum = length(obj.Data);
+
+            
             
             % Parse input parameters
             for i = 1:2:(length(varargin) - 1)
@@ -95,6 +97,7 @@ classdef joyPlot < handle
             end
             
             % Set default color list based on ColorMode
+            if isempty(obj.ColorList)
             switch obj.ColorMode
                 case 'Order'
                     obj.ColorList = obj.defaultColorList1;
@@ -103,7 +106,7 @@ classdef joyPlot < handle
                 case 'Qt'
                     obj.ColorList = obj.defaultColorList3;
             end
-            
+            end
             
             % Calculate global X range across all ridges
             obj.minX = min(obj.Data{1});
@@ -134,13 +137,13 @@ classdef joyPlot < handle
             end
             obj.ax.YTickLabel = tYLabel;
 
-            % Adjust initial figure size
-            fig = obj.ax.Parent;
-            fig.Color = [1, 1, 1];
-            if max(fig.Position(3:4)) < 690
-                fig.Position(3:4) = 1.2 .* fig.Position(3:4);
-                fig.Position(1:2) = fig.Position(1:2) ./ 2;
-            end
+            % % Adjust initial figure size
+            % fig = obj.ax.Parent;
+            % fig.Color = [1, 1, 1];
+            % if max(fig.Position(3:4)) < 690
+            %     fig.Position(3:4) = 1.2 .* fig.Position(3:4);
+            %     fig.Position(1:2) = fig.Position(1:2) ./ 2;
+            % end
 
             % Calculate global X and Y ranges for density estimation
             obj.minX = min(obj.Data{1});
